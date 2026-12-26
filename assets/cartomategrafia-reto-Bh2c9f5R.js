@@ -1,0 +1,119 @@
+import"./modulepreload-polyfill-BonPLR5H.js";import{t as e}from"./resultado-BDDrqOvJ.js";import{n as t,t as n}from"./cartas-BchXo9Iy.js";import{i as r,n as i,r as a}from"./progreso-DnR0Bq3m.js";var o=Object.defineProperty,s=(e,t)=>{let n=Object.setPrototypeOf({},null);for(var r in e)o(n,r,{get:e[r],enumerable:!0});return t&1||o(n,Symbol.toStringTag,{value:`Module`}),t&2?n:Object.preventExtensions(n)},c=[{puntos:10},{puntos:20},{puntos:30},{puntos:40}],l=(e,t=String(e))=>({texto:t,valor:e}),u=(e,t,n)=>({texto:e,idioma:t,valor:n}),d={id:`CT-01-numero`,cartaId:`CT-01`,mundoId:`mundo1`,modos:{explorador:{modo:`explorador`,motor:`ordenar`,mision:{titulo:`PONER EN ORDEN`,descripcion:`Descubre qué número es mayor, aunque cambie su forma.`},reglas:`Toca las fichas en el orden que pide la misión. Toca una ficha colocada para devolverla.`,tiempoLimite:120,niveles:c,pistas:[`Busca primero el más pequeño y colócalo; luego el más pequeño de los que quedan.`,`En números enteros, más dígitos significa más grande: 1000 es mayor que 999.`],problemas:[{nivel:1,orden:`asc`,fichas:[l(7),l(2),l(5)]},{nivel:1,orden:`desc`,fichas:[l(3),l(9),l(1)]},{nivel:2,orden:`asc`,fichas:[l(42),l(17),l(80),l(35)]},{nivel:2,orden:`desc`,fichas:[l(56),l(65),l(19),l(91)]},{nivel:3,orden:`asc`,fichas:[l(305),l(99),l(1e3),l(0),l(350)]},{nivel:4,orden:`asc`,fichas:[l(3),l(Math.PI,`π`),l(Math.SQRT2,`√2`),l(12),l(.5,`0.5`)],pistas:[`√2 es un poco menos de 1.5 y π es un poco más de 3.`,`0.5 es la mitad de 1: es el más pequeño de todos.`]}]},estratega:{modo:`estratega`,motor:`seleccionar`,mision:{titulo:`SEPARAR LOS PARES`,descripcion:`Encuentra los números que se pueden repartir en dos partes iguales.`},reglas:`Toca todos los números pares y luego comprueba. Puedes desmarcar una ficha tocándola otra vez.`,tiempoLimite:120,niveles:c,pistas:[`Un número es par si puedes repartirlo en dos grupos iguales sin que sobre nada.`,`Solo mira el último dígito: si es 0, 2, 4, 6 u 8, el número es par.`],problemas:[{nivel:1,criterio:`par`,fichas:[l(3),l(8),l(5),l(2),l(7),l(6)]},{nivel:1,criterio:`par`,fichas:[l(4),l(9),l(1),l(6),l(3),l(2)]},{nivel:2,criterio:`par`,fichas:[l(14),l(23),l(40),l(51),l(66),l(79)]},{nivel:2,criterio:`par`,fichas:[l(32),l(47),l(58),l(85),l(90),l(13)]},{nivel:3,criterio:`par`,fichas:[l(128),l(305),l(999),l(1e3),l(2026),l(4441)]},{nivel:4,criterio:`par`,fichas:[l(0),l(10),l(101),l(7),l(250),l(333)],pistas:[`Un número es par si puedes repartirlo en dos grupos iguales sin que sobre nada.`,`El 0 también es par: repartido en dos grupos da 0 y 0, y no sobra nada.`]}]},cerebro:{modo:`cerebro`,motor:`ordenar`,mision:{titulo:`EL IDIOMA DETRÁS DEL SÍMBOLO`,descripcion:`Un mismo número se escribe distinto en cada cultura: ordénalos por lo que valen.`},reglas:`Cada ficha es un número escrito en otro idioma o sistema. Ordénalas por su valor, tocándolas en orden.`,tiempoLimite:180,niveles:c,pistas:[`Antes de ordenar, traduce cada ficha a dígitos: ¿qué número es en realidad?`,`Fíjate en el idioma: muchas palabras se parecen entre idiomas (cinq, cinco).`],problemas:[{nivel:1,orden:`asc`,fichas:[u(`dos`,`español`,2),u(`one`,`inglés`,1),u(`tres`,`español`,3)]},{nivel:1,orden:`desc`,fichas:[u(`four`,`inglés`,4),u(`uno`,`español`,1),u(`cinco`,`español`,5)]},{nivel:2,orden:`desc`,fichas:[u(`cinq`,`francés`,5),u(`eight`,`inglés`,8),u(`seis`,`español`,6),u(`deux`,`francés`,2)]},{nivel:2,orden:`asc`,fichas:[u(`seven`,`inglés`,7),u(`nueve`,`español`,9),u(`trois`,`francés`,3),u(`ocho`,`español`,8)]},{nivel:3,orden:`asc`,fichas:[u(`XII`,`romano`,12),u(`七`,`chino/japonés`,7),u(`nine`,`inglés`,9),u(`diez`,`español`,10)],pistas:[`Números romanos: X = 10, V = 5, I = 1; si una I va antes de V o X, se resta (XIV = 10 + 4).`,`七 es 7 y 十 es 10; 十五 se lee 'diez-cinco'. ٣ es el 3 que se usa en árabe.`]},{nivel:4,orden:`desc`,fichas:[u(`٣`,`arábigo oriental`,3),u(`十五`,`chino/japonés`,15),u(`XIV`,`romano`,14),u(`vingt`,`francés`,20),u(`eleven`,`inglés`,11)],pistas:[`Números romanos: X = 10, V = 5, I = 1; si una I va antes de V o X, se resta (XIV = 10 + 4).`,`七 es 7 y 十 es 10; 十五 se lee 'diez-cinco'. ٣ es el 3 que se usa en árabe.`]}]}}};function f(e,t=Math.random){let n=[...e];for(let e=n.length-1;e>0;e--){let r=Math.floor(t()*(e+1));[n[e],n[r]]=[n[r],n[e]]}return n}function p(e){return e.map((e,t)=>({...e,id:e.id??`f${t}`}))}var ee=s({evaluar:()=>ne,instruccion:()=>ie,preparar:()=>te,respuestaCompleta:()=>re,solucion:()=>m});function m(e){let t=e.orden===`desc`?-1:1;return[...e.fichas].sort((e,n)=>t*(e.valor-n.valor)).map(e=>e.id)}function te(e,t=Math.random){let n={...e,fichas:p(e.fichas)},r=m(n).join(`|`),i=f(n.fichas,t);for(let e=0;e<20&&i.map(e=>e.id).join(`|`)===r;e++)i=f(n.fichas,t);return i.map(e=>e.id).join(`|`)===r&&(i=[...i.slice(1),i[0]]),{...n,fichas:i}}function ne(e,t){let n=m(e),r=n.map((e,n)=>t[n]===e),i=r.filter(Boolean).length;return{correcto:t.length===n.length&&i===n.length,enLugar:r,cuantosEnLugar:i,total:n.length}}function re(e,t){return t.length===e.fichas.length}function ie(e){return e.orden===`desc`?`Ordena de mayor a menor`:`Ordena de menor a mayor`}var ae=s({CRITERIOS:()=>h,evaluar:()=>ce,instruccion:()=>de,preparar:()=>se,respuestaCompleta:()=>le,solucion:()=>g}),h={par:e=>e%2==0};function oe(e){let t=h[e.criterio];if(!t)throw Error(`Criterio desconocido: ${e.criterio}`);return t}function g(e){let t=oe(e);return e.fichas.filter(e=>t(e.valor)).map(e=>e.id)}function se(e,t=Math.random){return{...e,fichas:f(p(e.fichas),t)}}function ce(e,t){let n=new Set(g(e)),r=new Set(t),i=[...n].filter(e=>!r.has(e)).length,a=[...r].filter(e=>!n.has(e)).length;return{correcto:i===0&&a===0,faltan:i,sobran:a,total:n.size}}function le(e,t){return t.length>0}var ue={par:`Elige todos los números pares`};function de(e){return ue[e.criterio]||`Elige las fichas que cumplen la condición`}var et={"CT-01":d},tt={ordenar:ee,seleccionar:ae},_=[{id:`explorador`,icono:`🧭`,nombre:`Explorador`,complejidad:`Baja`},{id:`estratega`,icono:`♟️`,nombre:`Estratega`,complejidad:`Media`},{id:`cerebro`,icono:`🧠`,nombre:`Cerebro`,complejidad:`Alta`}];function v(e){return et[e]||null}function y(e,t){return v(e)?.modos[t]||null}function b(e){let t=tt[e];if(!t)throw Error(`Motor desconocido: ${e}`);return t}function x(e){return e.problemas.reduce((t,n)=>t+e.niveles[n.nivel-1].puntos,0)}function nt(e,{ahora:t=()=>Date.now(),rng:n=Math.random,tiempoLimite:r}={}){let i=b(e.motor);return{modo:e,motor:i,ahora:t,problemas:e.problemas.map(e=>i.preparar(e,n)),estado:e.problemas.map(()=>({intentos:0,pistasUsadas:0,resuelto:!1,acierto:!1,vista:!1})),indice:0,fase:`lista`,tiempoLimite:r??e.tiempoLimite,inicio:null,msPausados:0,pausadoDesde:null,resultados:null}}function S(e){if(e.inicio===null)return e.tiempoLimite;let t=(e.pausadoDesde??e.ahora())-e.inicio-e.msPausados;return Math.max(0,e.tiempoLimite-t/1e3)}function C(e){return e.fase===`jugando`&&S(e)<=0}function w(e){return e.problemas[e.indice]||null}function T(e){return e.estado[e.indice]||null}function E(e,t=w(e)){return t?.pistas||e.modo.pistas||[]}function D(e){e.pausadoDesde===null&&(e.pausadoDesde=e.ahora())}function rt(e,t){if(e.fase!==`jugando`||C(e))return null;let n=w(e),r=T(e),i=e.motor.evaluar(n,t);return i.correcto?(r.resuelto=!0,r.acierto=r.intentos===0&&r.pistasUsadas===0,e.fase=`descubierto`,D(e)):r.intentos++,{correcto:i.correcto,detalle:i}}function it(e){if(e.fase!==`jugando`)return null;let t=T(e),n=E(e);return t.pistasUsadas>=n.length?null:n[t.pistasUsadas++]}function at(e){let t=T(e);return t?E(e).length-t.pistasUsadas:0}function ot(e){let t=T(e);return e.fase===`jugando`&&!!t&&!t.resuelto&&t.intentos>=2}function st(e){if(!ot(e))return null;let t=T(e);return t.resuelto=!0,t.vista=!0,t.acierto=!1,e.fase=`descubierto`,D(e),e.motor.solucion(w(e))}function O(e,{tiempoAgotado:t=!1}={}){if(e.fase===`terminada`)return null;D(e),e.fase=`terminada`;let{niveles:n}=e.modo,r=new Map,i=0,a=0;e.problemas.forEach((t,o)=>{let s=e.estado[o],c=r.get(t.nivel)||{nivel:t.nivel,aciertos:0,total:0};c.total++,s.acierto&&(c.aciertos++,i++,a+=n[t.nivel-1].puntos),r.set(t.nivel,c)});let o=!t&&e.estado.every(e=>e.resuelto)?Math.floor(S(e)):0,s=e.problemas.length;return e.resultados={aciertos:i,total:s,porcentaje:s>0?Math.round(i/s*100):0,puntosAciertos:a,bonificacion:o,puntaje:a+o,porNivel:[...r.values()].sort((e,t)=>e.nivel-t.nivel),tiempoAgotado:t},e.resultados}var k=(e,t=document)=>t.querySelector(e),A=k(`#reto`),j=k(`#anuncio`),M=[`#527a68`,`#68c7d6`,`#d99a32`,`#b86f3c`],N=new URLSearchParams(window.location.search),P=N.get(`carta`)||``,F=n.find(e=>e.id===P),I=v(P),L=F&&t.find(e=>e.id===F.mundoId),R=null,z=null,B=[],V=null,H=[],U=null;function W(e){j.textContent=``,requestAnimationFrame(()=>j.textContent=e)}function G(e){let t=Math.ceil(e);return`${Math.floor(t/60)}:${String(t%60).padStart(2,`0`)}`}function K(e){return _.find(t=>t.id===e)}function q(e){window.location.href=e}function ct(e){return`reto.html?carta=${encodeURIComponent(P)}${e?`&modo=${e}`:``}`}function J(){clearInterval(z),z=null}function Y({contador:e=``,progreso:t=null,tiempo:n=null}={}){return`
+    <header class="mision-hud">
+      <div class="mision-hud-fila">
+        <a class="mision-marca" href="index.html"><span aria-hidden="true">◈</span> CARTOMATEGRAFÍA</a>
+        <span class="mision-mundo">${L?`MUNDO ${L.numero} · ${L.titulo.toUpperCase()}`:``}</span>
+      </div>
+      <div class="mision-hud-fila">
+        <a class="mision-volver" href="mapa.html">← MAPA</a>
+        ${n===null?``:`<span class="mision-reloj" id="reloj" aria-label="Tiempo restante">⏱ <span id="relojValor">${G(n)}</span></span>`}
+        ${e?`<span class="mision-contador">${e}</span>`:``}
+      </div>
+      ${t===null?``:`<div class="mision-progreso" role="progressbar" aria-label="Avance de la ronda" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${t}">
+              <span class="mision-progreso-relleno" style="width:${t}%"></span>
+            </div>`}
+    </header>`}function lt(e,t){let n=t?`Nivel ${t} · +${e.niveles[t-1].puntos} XP`:`hasta +${x(e)} XP`;return`
+    <aside class="mision-recompensa" aria-label="Lo que está en juego">
+      <span class="mision-recompensa-eyebrow">DESCUBRIMIENTO</span>
+      <span class="mision-recompensa-carta"><span class="mision-recompensa-simbolo" aria-hidden="true">${F.simbolo}</span> ${F.id} · ${F.titulo.toUpperCase()}</span>
+      <span class="mision-recompensa-xp">${n}</span>
+    </aside>`}function ut(){J();let e=_.filter(e=>I.modos[e.id]).map(e=>{let t=I.modos[e.id],n=i(P,e.id);return`
+        <li>
+          <a class="mision-modo mision-modo--${e.id}" href="${ct(e.id)}">
+            <span class="mision-modo-cabeza">
+              <span class="mision-modo-icono" aria-hidden="true">${e.icono}</span>
+              <span class="mision-modo-nombre">Modo ${e.nombre}</span>
+              <span class="mision-modo-complejidad">Complejidad ${e.complejidad.toLowerCase()}</span>
+            </span>
+            <span class="mision-modo-mision">${t.mision.titulo}</span>
+            <span class="mision-modo-desc">${t.mision.descripcion}</span>
+            <span class="mision-modo-datos">${t.problemas.length} retos · ${G(t.tiempoLimite)} min · hasta +${x(t)} XP</span>
+            <span class="mision-modo-marca">${n?n.mejorPuntaje>0?`Mejor marca: ${n.mejorPuntaje} XP`:`Jugado · aún sin XP`:`Sin jugar`}</span>
+          </a>
+        </li>`}).join(``);A.innerHTML=`
+    ${Y()}
+    <section class="mision-identidad">
+      <p class="mision-eyebrow">${F.id} · ${F.titulo.toUpperCase()}</p>
+      <h1 class="mision-titulo" tabindex="-1">Elige tu modo</h1>
+      <p class="mision-desc">El mismo concepto, tres maneras de demostrarlo.</p>
+    </section>
+    <ul class="mision-modos">${e}</ul>
+    <p class="mision-pie"><a class="mision-enlace" href="carta.html?id=${encodeURIComponent(P)}">← Ver la ficha de ${F.titulo}</a></p>`,document.title=`Reto ${F.id} — Cartomategrafía`}function dt(e){J();let t=y(P,e),n=K(e),r=new Set(t.problemas.map(e=>e.nivel)).size;A.innerHTML=`
+    ${Y()}
+    <section class="mision-identidad">
+      <p class="mision-eyebrow"><span aria-hidden="true">${n.icono}</span> MODO ${n.nombre.toUpperCase()} · MISIÓN</p>
+      <h1 class="mision-titulo" tabindex="-1">${t.mision.titulo}</h1>
+      <p class="mision-desc">${t.mision.descripcion}</p>
+    </section>
+    <section class="mision-panel mision-briefing">
+      <p>${t.reglas}</p>
+      <ul class="mision-reglas">
+        <li><strong>${t.problemas.length} retos</strong> en ${r} niveles, de menos a más difícil.</li>
+        <li><strong>${G(t.tiempoLimite)} min</strong> para toda la misión.</li>
+        <li>Sumas puntos con lo que resuelves <strong>a la primera y sin pistas</strong>. Puedes reintentar y pedir pistas para aprender, aunque entonces no sume.</li>
+        <li>Si terminas antes, ganas <strong>+1 XP por cada segundo</strong> sobrante.</li>
+      </ul>
+    </section>
+    ${lt(t)}
+    <div class="mision-acciones mision-acciones--fija">
+      <button class="mision-btn mision-btn-primario" id="comenzar">COMENZAR</button>
+      <a class="mision-btn mision-btn-secundario" href="${ct()}">Cambiar de modo</a>
+    </div>`,document.title=`${t.mision.titulo} — Cartomategrafía`,k(`#comenzar`).addEventListener(`click`,()=>function(e){R=nt(y(P,e)),function(e){e.fase===`lista`&&(e.inicio=e.ahora(),e.fase=`jugando`)}(R),en(),z=setInterval(tn,250)}(e)),k(`#comenzar`).focus()}function en(){B=[],V=null,H=[],U=null,Z({foco:`ficha`});let e=w(R);W(`Reto ${R.indice+1} de ${R.problemas.length}. ${b(R.modo.motor).instruccion(e)}.`)}function tn(){if(!R)return;let e=S(R),t=k(`#relojValor`);t&&(t.textContent=G(e)),k(`#reloj`)?.classList.toggle(`mision-reloj--poco`,e<=15),C(R)&&nn(O(R,{tiempoAgotado:!0}))}function nn(t){J();let n=R.modo.modo,i=K(n);r(P,{correct:t.aciertos,total:t.total});let o=a(P,n,t.puntaje),s=[];o.nuevaMarca?s.push(`¡Nueva mejor marca en modo ${i.nombre}: ${o.mejorPuntaje} XP!`):o.mejorPuntaje>0?s.push(`Tu mejor marca en modo ${i.nombre}: ${o.mejorPuntaje} XP.`):s.push(`Suma XP resolviendo un reto a la primera y sin pistas.`),t.bonificacion>0&&s.push(`Incluye +${t.bonificacion} XP por tiempo sobrante.`),R=null,e(A,{percentage:t.porcentaje,eyebrow:t.tiempoAgotado?`TIEMPO AGOTADO`:`EXPEDICIÓN COMPLETADA`,retoLabel:`${F.id} · ${F.titulo} · Modo ${i.nombre}`,metricas:[{valor:`${t.aciertos}/${t.total}`,label:`Respuestas`},{valor:`${t.porcentaje}%`,label:`Precisión`},{valor:`+${t.puntaje} XP`,label:`Experiencia`}],desglose:t.porNivel.map(e=>({label:`Nivel ${e.nivel}`,percentage:Math.round(e.aciertos/e.total*100),color:M[e.nivel-1]||M[0],valor:`${e.aciertos}/${e.total}`})),nota:s.join(` `),acciones:{primaria:{label:`Continuar expedición`,onClick:()=>q(`carta.html?id=${encodeURIComponent(P)}`)},secundaria:{label:`Revisar este reto`,onClick:()=>dt(n)},terciaria:{label:`Ver mapa`,onClick:()=>q(`mapa.html`)}}}),document.title=`Resultado ${F.id} — Cartomategrafía`,k(`#continueBtn`).focus({preventScroll:!0}),W(`${t.tiempoAgotado?`Tiempo agotado. `:``}${t.aciertos} de ${t.total} a la primera. ${t.puntaje} XP.`)}function X(e,t){return t&&e.idioma?`<span class="mision-ficha-texto">${e.texto}</span><span class="mision-ficha-revela">${e.idioma} = ${e.valor}</span>`:`<span class="mision-ficha-texto">${e.texto}</span>`}function rn(e,t){let n=Object.fromEntries(e.fichas.map(e=>[e.id,e])),r=U||B,i=V?.tipo===`descubierto`,a=V?.tipo===`aun-no`?V.detalle.enLugar:null,o=H.length>0,s=e.fichas.map((e,s)=>{let c=r[s];if(!c)return`<li class="mision-hueco" aria-label="Posición ${s+1}: vacía">${o?`<span aria-hidden="true">${s+1}.º</span>`:``}</li>`;let l=n[c],u=a?.[s];return`<li class="mision-hueco mision-hueco--lleno">
+          <button class="mision-ficha mision-ficha--colocada${u?` mision-ficha--ok`:``}" data-quitar="${c}" data-foco="hueco-${s}"
+            ${t?`disabled`:``}
+            aria-label="Posición ${s+1}: ${function(e,t){return t&&e.idioma?`${e.texto}, ${e.idioma}, vale ${e.valor}`:e.texto}(l,i)}${u?`, en su lugar`:``}${t?``:`. Pulsa para quitarla`}">
+            ${u?`<span class="mision-ficha-check" aria-hidden="true">✓</span>`:``}${X(l,i)}
+          </button>
+        </li>`}).join(``),c=e.fichas.filter(e=>!r.includes(e.id)).map(e=>`<button class="mision-ficha" data-colocar="${e.id}" data-foco="reserva" aria-label="${e.texto}. Pulsa para colocarla">${X(e,!1)}</button>`).join(``),[l,u]=e.orden===`desc`?[`MAYOR`,`menor`]:[`menor`,`MAYOR`];return`
+    <p class="mision-zona-etiqueta">TU ORDEN</p>
+    <ol class="mision-huecos" aria-label="Tu orden">${s}</ol>
+    <div class="mision-sentido" aria-hidden="true"><span>${l}</span><span class="mision-sentido-flecha"></span><span>${u}</span></div>
+    ${c?`<p class="mision-zona-etiqueta">FICHAS</p><div class="mision-reserva" role="group" aria-label="Fichas por colocar">${c}</div>`:``}`}function an(e,t){let n=new Set(U||B),r=e.fichas.map(e=>{let r=n.has(e.id);return`<button class="mision-ficha mision-ficha--interruptor${r?` mision-ficha--elegida`:``}" data-alternar="${e.id}" data-foco="sel-${e.id}"
+          aria-pressed="${r}" ${t?`disabled`:``}>
+          ${r?`<span class="mision-ficha-check" aria-hidden="true">●</span>`:``}${X(e,!1)}
+        </button>`}).join(``);return`
+    <p class="mision-zona-etiqueta">ELIGE · ${n.size} elegida${n.size===1?``:`s`}</p>
+    <div class="mision-seleccion" role="group" aria-label="Números">${r}</div>`}function on(e){if(R.modo.motor===`ordenar`){if(e.cuantosEnLugar===0){let[e,t]=w(R).orden===`desc`?[`mayor a menor`,`más`]:[`menor a mayor`,`menos`];return`Ninguna ficha está todavía en su lugar. El orden va de ${e}: empieza por la que vale ${t}.`}return`${e.cuantosEnLugar} de ${e.total} fichas ${e.cuantosEnLugar===1?`está`:`están`} en su lugar (marcadas con ✓). Revisa el orden de las demás.`}let t=[];return e.faltan&&t.push(`Te falta elegir ${e.faltan} número${e.faltan===1?``:`s`} par${e.faltan===1?``:`es`}.`),e.sobran&&t.push(`${e.sobran} de tus elecciones no ${e.sobran===1?`es par`:`son pares`}.`),t.join(` `)}function sn(){if(!V)return``;if(V.tipo===`aun-no`){let e=at(R);return`
+      <div class="mision-feedback mision-feedback--aun-no" id="feedback">
+        <p class="mision-feedback-titulo"><span aria-hidden="true">◇</span> AÚN NO</p>
+        <p>Tu respuesta no coincide con lo que observamos. ${on(V.detalle)}</p>
+        <div class="mision-feedback-acciones">
+          <button class="mision-btn mision-btn-secundario" id="reintentar">INTENTAR DE NUEVO</button>
+          ${e>0?`<button class="mision-btn mision-btn-secundario" id="pistaFeedback">USAR PISTA</button>`:``}
+          ${ot(R)?`<button class="mision-btn mision-btn-terciario" id="verSolucion">VER SOLUCIÓN</button>`:``}
+        </div>
+      </div>`}let{acierto:e,vista:t,puntos:n}=V,r=t?`Esta es la solución. Obsérvala con calma: esta vez no suma puntos, pero sí suma comprensión.`:e?`Lo resolviste a la primera. +${n} XP.`:`Lo resolviste. Esta vez no suma puntos porque usaste pista o reintento, pero el descubrimiento es tuyo.`;return`
+    <div class="mision-feedback mision-feedback--descubierto" id="feedback">
+      <p class="mision-feedback-titulo"><span aria-hidden="true">◈</span> ${t?`SOLUCIÓN`:`¡DESCUBIERTO!`}</p>
+      <p>${r}</p>
+      <div class="mision-feedback-acciones">
+        <button class="mision-btn mision-btn-primario" id="continuar">${R.indice>=R.problemas.length-1?`VER RESULTADO`:`CONTINUAR`}</button>
+      </div>
+    </div>`}function Z({foco:e}={}){let t=R.modo,n=b(t.motor),r=w(R),i=R.problemas.length,a=R.indice+1,o=V?.tipo===`descubierto`,s=n.respuestaCompleta(r,B),c=E(R).length,l=at(R),u=Math.round((R.indice+ +!!o)/i*100),d=K(t.modo);A.innerHTML=`
+    ${Y({contador:`RETO ${String(a).padStart(2,`0`)} / ${String(i).padStart(2,`0`)}`,progreso:u,tiempo:S(R)})}
+    <section class="mision-identidad mision-identidad--compacta">
+      <p class="mision-eyebrow"><span aria-hidden="true">${d.icono}</span> MISIÓN</p>
+      <h1 class="mision-titulo">${t.mision.titulo}</h1>
+    </section>
+    <section class="mision-panel mision-desafio${o?` mision-desafio--descubierto`:``}" aria-labelledby="instruccion">
+      <p class="mision-nivel">NIVEL ${r.nivel}</p>
+      <h2 class="mision-instruccion" id="instruccion">${n.instruccion(r)}</h2>
+      ${t.motor===`ordenar`?rn(r,o):an(r,o)}
+    </section>
+    ${sn()}
+    ${o?``:`<section class="mision-pistas" aria-label="Pistas">
+            ${V?.tipo===`aun-no`?``:`<button class="mision-btn mision-btn-pista" id="pista" ${l>0?``:`disabled`}>
+              <span aria-hidden="true">💡</span> PISTA · ${l}/${c} disponible${l===1?``:`s`}
+            </button>`}
+            ${H.length?`<ol class="mision-pistas-lista">${H.map((e,t)=>`<li><strong>PISTA ${t+1}.</strong> ${e}</li>`).join(``)}</ol>`:``}
+          </section>
+          <div class="mision-acciones mision-acciones--fija">
+            <button class="mision-btn mision-btn-primario" id="comprobar" ${s&&V?.tipo!==`aun-no`?``:`disabled`}>COMPROBAR</button>
+          </div>`}
+    ${lt(t,r.nivel)}`,ln(),cn(e)}function cn(e){if(!e)return;let t={ficha:()=>k(`[data-colocar], [data-alternar]`)||k(`#comprobar`),reserva:()=>k(`[data-colocar]`)||k(`#comprobar:not([disabled])`)||k(`[data-quitar]`),comprobar:()=>k(`#comprobar:not([disabled])`)||k(`[data-colocar], [data-alternar]`),feedback:()=>k(`#continuar`)||k(`#reintentar`),pista:()=>k(`.mision-pistas-lista li:last-child`)||k(`#pista`)},n=t[e]?t[e]():k(`[data-foco="${e}"]`)||k(`[data-colocar]`)||k(`#comprobar`);n&&(n.tagName===`LI`&&n.setAttribute(`tabindex`,`-1`),n.focus({preventScroll:e===`ficha`}))}function Q(){V?.tipo===`aun-no`&&(V=null)}function ln(){A.querySelectorAll(`[data-colocar]`).forEach(e=>e.addEventListener(`click`,()=>{Q(),B=[...B,e.dataset.colocar],Z({foco:b(R.modo.motor).respuestaCompleta(w(R),B)?`comprobar`:`reserva`})})),A.querySelectorAll(`[data-quitar]`).forEach(e=>e.addEventListener(`click`,()=>{Q(),B=B.filter(t=>t!==e.dataset.quitar),Z({foco:`reserva`})})),A.querySelectorAll(`[data-alternar]`).forEach(e=>e.addEventListener(`click`,()=>{Q();let t=e.dataset.alternar;B=B.includes(t)?B.filter(e=>e!==t):[...B,t],Z({foco:`sel-${t}`})})),k(`#comprobar`)?.addEventListener(`click`,un),k(`#pista`)?.addEventListener(`click`,$),k(`#pistaFeedback`)?.addEventListener(`click`,()=>{V=null,$()}),k(`#reintentar`)?.addEventListener(`click`,()=>{V=null,Z({foco:`ficha`})}),k(`#verSolucion`)?.addEventListener(`click`,dn),k(`#continuar`)?.addEventListener(`click`,er)}function un(){let e=rt(R,B);if(!e)return tn();let t=w(R);if(e.correcto){let e=R.estado[R.indice];V={tipo:`descubierto`,acierto:e.acierto,puntos:R.modo.niveles[t.nivel-1].puntos},Z({foco:`feedback`}),W(`¡Descubierto! ${e.acierto?`+${V.puntos} XP.`:`Sin puntos esta vez.`}`)}else V={tipo:`aun-no`,detalle:e.detalle},Z({foco:`feedback`}),W(`Aún no. ${on(e.detalle)}`)}function $(){let e=it(R);e&&(H=[...H,e]),Z({foco:`pista`}),e&&W(`Pista ${H.length}: ${e}`)}function dn(){let e=st(R);e&&(U=e,V={tipo:`descubierto`,acierto:!1,vista:!0,puntos:0},Z({foco:`feedback`}),W(`Solución mostrada. Esta vez no suma puntos.`))}function er(){var e=R;let t=e.fase===`descubierto`?e.indice>=e.problemas.length-1?O(e):(e.indice++,e.fase=`jugando`,function(e){e.pausadoDesde!==null&&(e.msPausados+=e.ahora()-e.pausadoDesde,e.pausadoDesde=null)}(e),null):null;t?nn(t):en()}(function(){if(!F||!I)return A.innerHTML=`
+    ${Y()}
+    <section class="mision-panel mision-aviso">
+      <h1 class="mision-titulo">Reto no disponible</h1>
+      <p>Esta carta todavía no tiene un reto propio.</p>
+      <a class="mision-btn mision-btn-primario" href="hub.html">Ver las cartas</a>
+    </section>`,void 0;let e=N.get(`modo`);e&&y(P,e)?dt(e):ut()})();

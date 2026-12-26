@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mapa — Cartomategrafía</title>
+    <script type="module" crossorigin src="/assets/cartomategrafia-mapa-qgQyG_jb.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-BonPLR5H.js">
+    <link rel="modulepreload" crossorigin href="/assets/cartas-BchXo9Iy.js">
+    <link rel="stylesheet" crossorigin href="/assets/cartomategrafia-mapa-S0X4sR_W.css">
+  </head>
+  <body>
+    <header class="map-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">◈</span>
+        <div class="brand-text">
+          <span class="brand-name">CARTOMATEGRAFÍA</span>
+          <span class="brand-subtitle">El idioma del razonamiento</span>
+        </div>
+      </div>
+      <nav class="map-nav" aria-label="Navegación del mapa">
+        <span class="map-nav-item active" aria-current="page">Mapa</span>
+        <button class="map-nav-item" type="button" disabled aria-disabled="true">
+          Inventario <span class="badge">Próximamente</span>
+        </button>
+        <button class="map-nav-item" type="button" disabled aria-disabled="true">
+          Descubrimientos <span class="badge">Próximamente</span>
+        </button>
+      </nav>
+      <span class="map-stat" id="statDisponibles" aria-live="polite"></span>
+    </header>
+
+    <main class="map-scene">
+      <div class="map-canvas">
+        <svg class="map-terrain" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <ellipse class="terrain-hill hill-1" cx="18" cy="80" rx="22" ry="10"></ellipse>
+          <ellipse class="terrain-hill hill-2" cx="82" cy="55" rx="20" ry="9"></ellipse>
+          <ellipse class="terrain-hill hill-3" cx="20" cy="30" rx="18" ry="8"></ellipse>
+          <ellipse class="terrain-hill hill-4" cx="78" cy="12" rx="20" ry="8"></ellipse>
+          <path class="terrain-river" d="M 8 100 Q 30 85 15 65 Q 0 45 25 20 Q 40 0 55 -5"></path>
+        </svg>
+        <svg class="map-paths" id="mapPaths" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="map-nodes" id="mapNodes"></div>
+      </div>
+    </main>
+
+    <aside class="world-panel" id="worldPanel" aria-live="polite"></aside>
+
+  </body>
+</html>
